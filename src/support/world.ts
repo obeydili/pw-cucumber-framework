@@ -20,7 +20,6 @@ export class CustomWorld extends World {
     this.scenarioData = {};
     this.apiContexts = {};
   }
-  
 }
 
 setWorldConstructor(CustomWorld);
@@ -28,8 +27,8 @@ setWorldConstructor(CustomWorld);
 export interface ScenarioData {
   lastResponse: APIResponse;
   lastOrder: Order;
-  lastOrderId: string; 
-  targetOrderId: string; 
+  lastOrderId: string;
+  targetOrderId: string;
   getResponse: APIResponse;
   getOrderBody: Order;
 }

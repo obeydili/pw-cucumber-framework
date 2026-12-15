@@ -1,8 +1,7 @@
 import { Given, When, Then } from '@cucumber/cucumber';
-import { expect, APIResponse } from '@playwright/test';
+import { expect } from '@playwright/test';
 import { CustomWorld } from '../../support/world';
 import { DataFactory } from '../../data/dataFactory';
-import { Order } from '../../api/OrdersApi';
 
 When('I create a raw valid order via API', async function (this: CustomWorld) {
   const data = DataFactory.getOrderData('order.limit-buy');

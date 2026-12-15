@@ -12,7 +12,7 @@ const common = {
   tags: 'not @wip',
   parallel: parallel,
   retry: 1,
-  retryTagFilter: '@flaky'
+  retryTagFilter: '@flaky',
 };
 
 // Default profile: everything except @wip.

@@ -21,7 +21,7 @@ export class OrderTicketPage extends BasePage {
     return this.page.locator('.help');
   }
 
-  async navigate(){
+  async navigate() {
     return this.open('/orders/new');
   }
 

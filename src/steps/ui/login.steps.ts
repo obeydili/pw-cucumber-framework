@@ -42,5 +42,4 @@ Then('I should be on the orders page', async function (this: CustomWorld) {
 Then('I should be recognized as the {role}', async function (this: CustomWorld, role: UserRole) {
   const ordersPage = new OrdersPage(this.page);
   await expect(ordersPage.userInfo).toContainText(role);
-  
 });

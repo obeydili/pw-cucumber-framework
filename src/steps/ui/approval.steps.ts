@@ -1,7 +1,6 @@
 import { Given, When } from '@cucumber/cucumber';
 import { CustomWorld } from '../../support/world';
 import { DataFactory } from '../../data/dataFactory';
-import { OrderActions } from '../../actions/OrderActions';
 import { OrdersApi } from '../../api/OrdersApi';
 import { OrderDetailsPage } from '../../pages/OrderDetailsPage';
 import { expect } from '@playwright/test';
