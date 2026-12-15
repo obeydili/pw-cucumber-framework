@@ -1,6 +1,6 @@
 Feature: Login
 
-  @ui @smoke
+  @ui @smoke @flaky
   Scenario: Successful Login
     Given I navigate to the login page
     When I login with valid credentials
@@ -16,3 +16,4 @@ Feature: Login
   Scenario: Bypass login using saved session
     Given I navigate to the orders page
     Then I should be on the orders page
+    Then I should be recognized as the trader

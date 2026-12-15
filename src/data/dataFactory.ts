@@ -2,6 +2,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { fileURLToPath } from 'url';
 import { OrderPayload } from '../actions/OrderActions';
+import { randomUUID } from 'crypto';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -24,7 +25,7 @@ export class DataFactory {
     const baseData = JSON.parse(rawData);
 
     // clientOrderId must be unique: the API answers 409 on a duplicate.
-    const uniqueId = `ord-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+    const uniqueId = `ord-${randomUUID()}`;
 
     return {
       ...baseData,

@@ -1,6 +1,6 @@
 import { setWorldConstructor, World, IWorldOptions } from '@cucumber/cucumber';
-import { Browser, BrowserContext, Page, APIRequestContext } from '@playwright/test';
-import { OrdersApi } from '../api/OrdersApi';
+import { Browser, BrowserContext, Page, APIRequestContext, APIResponse } from '@playwright/test';
+import { Order, OrdersApi } from '../api/OrdersApi';
 
 export class CustomWorld extends World {
   browser!: Browser;
@@ -13,13 +13,23 @@ export class CustomWorld extends World {
   apiContexts!: Record<string, APIRequestContext>;
 
   // Values passed between steps of one scenario.
-  scenarioData: Record<string, unknown>;
+  scenarioData: Partial<ScenarioData>;
 
   constructor(options: IWorldOptions) {
     super(options);
     this.scenarioData = {};
     this.apiContexts = {};
   }
+  
 }
 
 setWorldConstructor(CustomWorld);
+
+export interface ScenarioData {
+  lastResponse: APIResponse;
+  lastOrder: Order;
+  lastOrderId: string; 
+  targetOrderId: string; 
+  getResponse: APIResponse;
+  getOrderBody: Order;
+}

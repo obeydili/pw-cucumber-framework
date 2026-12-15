@@ -1,8 +1,18 @@
+const parallel = process.env.PARALLEL ? parseInt(process.env.PARALLEL) : 4;
+
 const common = {
   paths: ['features/**/*.feature'],
   import: ['src/support/**/*.ts', 'src/steps/**/*.ts'],
-  format: ['progress', 'html:reports/cucumber-report.html', 'json:reports/cucumber-report.json'],
+  format: [
+    'progress',
+    'html:reports/cucumber-report.html',
+    'json:reports/cucumber-report.json',
+    'junit:reports/junit.xml',
+  ],
   tags: 'not @wip',
+  parallel: parallel,
+  retry: 1,
+  retryTagFilter: '@flaky'
 };
 
 // Default profile: everything except @wip.

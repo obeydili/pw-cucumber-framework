@@ -1,4 +1,4 @@
-import { Given, When, Then } from '@cucumber/cucumber';
+import { Given, When, Then, DataTable } from '@cucumber/cucumber';
 import { expect } from '@playwright/test';
 import { CustomWorld } from '../../support/world';
 import { DataFactory } from '../../data/dataFactory';
@@ -11,7 +11,10 @@ Given('I navigate to the orders page', async function (this: CustomWorld) {
   const ordersPage = new OrdersPage(this.page);
   await ordersPage.navigate();
 });
-
+When('I navigate to the new order ticket page', async function (this: CustomWorld) {
+  const orderTicketPage = new OrderTicketPage(this.page);
+  await orderTicketPage.navigate();
+});
 When('I place a limit {string} order', async function (this: CustomWorld, side: string) {
   const templateName = `order.limit-${side.toLowerCase()}`;
 
@@ -23,10 +26,56 @@ When('I place a limit {string} order', async function (this: CustomWorld, side: 
   this.scenarioData['lastOrderId'] = generatedId;
 });
 
+When(
+  'I place a limit order with symbol {string}, side {string}, quantity {int}, limitPrice {int}',
+  async function (
+    this: CustomWorld,
+    symbol: string,
+    side: string,
+    quantity: number,
+    limitPrice: number,
+  ) {
+    const templateName = `order.limit-${side.toLowerCase()}`;
+    const data = DataFactory.getOrderData(templateName, {
+      symbol: symbol,
+      quantity: quantity,
+      limitPrice: limitPrice,
+    });
+    const orderActions = new OrderActions(this.page);
+    await orderActions.fillOrder(data);
+  },
+);
+
+When('I enter the following order details:', async function (this: CustomWorld, table: DataTable) {
+  const data = table.rowsHash(); // Turns the table into { Symbol: 'ACME', ... }
+  const orderActions = new OrderActions(this.page);
+  await orderActions.fillOrder({
+    symbol: data.Symbol,
+    side: data.Side,
+    quantity: Number(data.Quantity),
+    limitPrice: data.LimitPrice,
+  });
+});
+
+Then('the Submit button should be disabled', async function (this: CustomWorld) {
+  const orderTicketPage = new OrderTicketPage(this.page);
+  await expect(orderTicketPage.submitButton).toBeDisabled();
+});
+
+Then('the Submit button should be enabled', async function (this: CustomWorld) {
+  const orderTicketPage = new OrderTicketPage(this.page);
+  await expect(orderTicketPage.submitButton).toBeEnabled();
+});
+
+Then('I should see this disclaimer:', async function (this: CustomWorld, expectedText: string) {
+  const orderTicketPage = new OrderTicketPage(this.page);
+  await expect(orderTicketPage.helpDisclaimers).toContainText(expectedText.split('\n'));
+});
+
 Then('I should see the order in the orders list', async function (this: CustomWorld) {
   const ordersPage = new OrdersPage(this.page);
 
-  const lastOrderId = this.scenarioData['lastOrderId'] as string;
+  const lastOrderId = this.scenarioData['lastOrderId']!;
 
   // Load the list again so the row comes from the server, not from the post-submit redirect.
   await ordersPage.navigate();
@@ -36,7 +85,7 @@ Then('I should see the order in the orders list', async function (this: CustomWo
 
 When('I view the order details', async function (this: CustomWorld) {
   const ordersPage = new OrdersPage(this.page);
-  const lastOrderId = this.scenarioData['lastOrderId'] as string;
+  const lastOrderId = this.scenarioData['lastOrderId']!;
 
   await ordersPage.viewOrder(lastOrderId);
 });

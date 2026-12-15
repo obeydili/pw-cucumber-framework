@@ -2,10 +2,15 @@
 Feature: Orders API
 
 Scenario: Create and retrieve an order
-    When I create a valid order via API
+    When I create a raw valid order via API
     Then the API response should be 201 Created
-    When I retrieve the created order via API
+    When I retrieve the raw created order via API
     Then the retrieved order details should be correct
+
+Scenario: Create and retrieve an order using typed objects
+    When I create a valid order via API
+    And I retrieve the valid created order via API
+    Then the retrieved order should match the created order
 
 Scenario: Cannot create an order with invalid data
     When I attempt to create an order with invalid data via API

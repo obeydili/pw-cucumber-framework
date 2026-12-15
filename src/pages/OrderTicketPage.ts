@@ -17,6 +17,14 @@ export class OrderTicketPage extends BasePage {
     return this.page.getByRole('button', { name: 'Submit' });
   }
 
+  get helpDisclaimers() {
+    return this.page.locator('.help');
+  }
+
+  async navigate(){
+    return this.open('/orders/new');
+  }
+
   async fillOrderTicket(symbol: string, side: string, qty: string, price: string) {
     await this.symbolSelect.selectOption(symbol);
     // exact, so "Buy" doesn't also match a longer label.

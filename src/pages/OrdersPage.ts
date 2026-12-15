@@ -1,6 +1,10 @@
 import { BasePage } from './BasePage';
 
 export class OrdersPage extends BasePage {
+  get userInfo() {
+    return this.page.getByTestId('current-user');  
+  }
+  
   get newOrderButton() {
     return this.page.locator('main').getByRole('link', { name: 'New order' });
   }

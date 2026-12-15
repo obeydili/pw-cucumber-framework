@@ -48,7 +48,7 @@ jobs:
         run: |
           make test ENV=qa TAGS=@smoke
 
-      - name: Upload HTML Report
+      - name: Upload Test Results
         if: always()
         uses: actions/upload-artifact@v4
         with:

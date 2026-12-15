@@ -40,10 +40,19 @@ The UI is the slow, brittle part of a test, so it is used only for what the scen
 
 `@smoke` is the fast CI gate, `@regression` the broader set, and `@wip` is excluded by every profile in `cucumber.js`, so unfinished work can be committed without breaking a run.
 
-## Risks I would test first
+## Flakiness and Retries
 
-1. A trader can approve their own order.
-2. An order with quantity 0 is accepted.
-3. An approved order can still be changed.
+A retry is a signal of instability, not a "pass." Every test tagged @flaky must have a corresponding Jira/ticket for investigation. Retries must never be used to hide real application defects.
 
-The API feature covers the first one (a trader gets 403 on approve) and the validation path of the second (a negative quantity gets 400 with a field message). Quantity 0 itself and the third risk are not covered yet.
+## Topic map
+
+| Concept                |	Location                                                |
+| Page Object Model      |  src/pages/ (BasePage + specific pages)                  |
+| Custom World           |	src/support/world.ts                                    |
+| Hooks (Setup/Teardown) |	src/support/hooks.ts                                    |
+| Environment Config     |	src/support/env.ts + env/ files                         |
+| Parallel Execution     |	cucumber.js (parallel property)                         |
+| API Client             |	src/api/ApiClient.ts                                    |
+| Tags / Profiles        | `cucumber.js` (logic) & `src/support/hooks.ts` (actions) |
+| CI Pipeline            |	.github/workflows/tests.yml                             |
+

@@ -39,4 +39,14 @@ export class OrderActions {
 
     return realId!;
   }
+
+  async fillOrder(data: OrderPayload) {
+    const ticketPage = new OrderTicketPage(this.page);
+    await ticketPage.fillOrderTicket(
+      data.symbol,
+      data.side,
+      data.quantity.toString(),
+      data.limitPrice.toString(),
+    );
+  }
 }
