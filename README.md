@@ -108,6 +108,13 @@ Each run writes `reports/cucumber-report.html` and `reports/cucumber-report.json
 
 `npm run lint` runs oxlint with warnings treated as errors, then checks the formatting of the TypeScript, JavaScript and JSON files with Prettier. oxlint is used instead of ESLint because `typescript-eslint` doesn't support TypeScript 7 (the native compiler this project uses) yet: it needs the JavaScript compiler API that TypeScript 7 no longer ships. oxlint parses TypeScript itself and implements the core ESLint rules.
 
+## Reports
+
+**HTML Report:** Open `reports/cucumber-report.html` in any browser for a visual summary.
+**JUnit XML:** Found at `reports/junit.xml`, used by CI (GitHub Actions) to display test trends.
+**Traces:** On failure, a Playwright trace is saved to `reports/traces/<id>.zip`. 
+  - View them by dragging the file into [trace.playwright.dev](https://trace.playwright.dev/).
+
 ## Design notes
 
 See [NOTES.md](NOTES.md) for the reasoning behind the layers, the tag-driven setup and the test data approach.
