@@ -26,7 +26,7 @@ A feature file states who acts and through which channel, and the step code neve
 
 ## Hybrid scenarios
 
-The UI is the slow, brittle part of a test, so it is used only for what the scenario is about. In the approval scenario the trader places the order in the UI, the approver approves it over the API, and the trader's page is reloaded to check the status. The scenario is about what the trader sees, so the approver's side doesn't need a browser.
+The UI is the slow, brittle part of a test, so it is used only for what the scenario is about. In the approval scenario the trader seeds the order via the API, the approver approves it over the API, and the trader's page is reloaded to check the status. 
 
 ## Test data
 
@@ -43,6 +43,13 @@ The UI is the slow, brittle part of a test, so it is used only for what the scen
 ## Flakiness and Retries
 
 A retry is a signal of instability, not a "pass." Every test tagged @flaky must have a corresponding Jira/ticket for investigation. Retries must never be used to hide real application defects.
+
+## Reports
+
+- **HTML Report:** Open `reports/cucumber-report.html` in any browser for a visual summary.
+- **JUnit XML:** Found at `reports/junit.xml`, used by CI (GitHub Actions) to display test trends.
+- **Traces:** On failure, a Playwright trace is saved to `reports/traces/<id>.zip`. 
+  - View them by dragging the file into [trace.playwright.dev](https://trace.playwright.dev/).
 
 ## Topic map
 

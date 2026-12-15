@@ -18,15 +18,15 @@ BeforeAll({ name: 'Launch Browser' }, async function () {
 });
 
 Before(
-  { name: 'Setup Scenario Context', tags: '@ui or @hybrid or @api' },
+  { name: 'Browser Context Setup', tags: '@ui or @hybrid' },
   async function (this: CustomWorld, scenario) {
     this.browser = browser;
     const tags = scenario.pickle.tags.map((tag) => tag.name);
-    const isApiOnly = tags.includes('@api');
+    const isUI = tags.includes('@ui');
     const isHybrid = tags.includes('@hybrid');
 
     // Browser context for UI and hybrid scenarios.
-    if (!isApiOnly || isHybrid) {
+    if (isUI || isHybrid) {
       // A role tag reuses the saved session from scripts/save-auth.ts instead of logging in through the UI.
       let storageState: string | undefined = undefined;
       if (tags.includes('@as-trader')) {
@@ -51,8 +51,16 @@ Before(
       });
       this.page = await this.context.newPage();
     }
+  },
+);
 
-    // API contexts for API and hybrid scenarios.
+// API contexts for API and hybrid scenarios.
+Before(
+  { name: 'API Client Setup', tags: '@api or @hybrid' },
+  async function (this: CustomWorld, scenario) {
+    const tags = scenario.pickle.tags.map((t) => t.name);
+    const isApiOnly = tags.includes('@api');
+    const isHybrid = tags.includes('@hybrid');
     if (isApiOnly || isHybrid) {
       const authActions = new AuthActions();
 
@@ -82,7 +90,7 @@ Before(
 );
 
 After({ name: 'Cleanup and Trace Capture' }, async function (this: CustomWorld, scenario) {
-  if (scenario.result?.status === Status.FAILED) {
+  if (scenario.result?.status !== Status.PASSED) {
     // API-only scenarios have no page.
     if (this.page) {
       const image = await this.page.screenshot();

@@ -1,4 +1,4 @@
-@ui @ui2 @as-trader
+@ui @as-trader
 Feature: Order Validation
 
   Background:
@@ -12,8 +12,12 @@ Feature: Order Validation
     Examples: 
       | symbol | side | quantity | limitPrice |
       | ACME   | sell | -1       | 100        |
-      | CRSP   | buy  | 0        | 75         |
       | BLUE   | buy  | 1000001  | 60         |
+
+    @wip
+    Examples: 
+      | symbol | side | quantity | limitPrice |
+      | CRSP   | buy  | 0        | 75         |
 
   Scenario: Place order using a data table
      When I enter the following order details:

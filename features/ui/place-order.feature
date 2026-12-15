@@ -2,15 +2,15 @@
 Feature: Place Order
 
   Scenario Outline: Successfully place a limit <side> order
-    When I place a limit "<side>" order
+    When I place a limit <side> order
     Then I should see the order in the orders list
     When I view the order details
     Then the order status should be "Pending Approval"
 
     Examples:
       | side |
-      | buy  |
-      | sell |
+      | Buy  |
+      | Sell |
 
   @smoke
   Scenario: Cannot submit an order with missing price

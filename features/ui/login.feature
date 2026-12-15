@@ -1,6 +1,6 @@
 Feature: Login
 
-  @ui @smoke @flaky
+  @ui @smoke
   Scenario: Successful Login
     Given I navigate to the login page
     When I login with valid credentials

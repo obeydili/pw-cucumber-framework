@@ -15,7 +15,7 @@ When('I navigate to the new order ticket page', async function (this: CustomWorl
   const orderTicketPage = new OrderTicketPage(this.page);
   await orderTicketPage.navigate();
 });
-When('I place a limit {string} order', async function (this: CustomWorld, side: string) {
+When('I place a limit {side} order', async function (this: CustomWorld, side: string) {
   const templateName = `order.limit-${side.toLowerCase()}`;
 
   const data = DataFactory.getOrderData(templateName);
@@ -102,8 +102,6 @@ When('I attempt to place an order with no price', async function (this: CustomWo
   const data = DataFactory.getOrderData('order.limit-buy', { limitPrice: '' });
   const ordersPage = new OrdersPage(this.page);
   const ticketPage = new OrderTicketPage(this.page);
-
-  // Fill the ticket step by step (not OrderActions.placeOrder) because the form must stay unsubmitted.
   await ordersPage.navigate();
   await ordersPage.clickNewOrder();
   await ticketPage.fillOrderTicket(

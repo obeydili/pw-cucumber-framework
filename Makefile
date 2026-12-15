@@ -25,6 +25,12 @@ test-regression:
 test-ci:
 	ENV=$(ENV) npm run test -- -p ci
 
+test-parallel:
+	ENV=$(ENV) PARALLEL=4 npm run test
+
+test-random:
+	ENV=$(ENV) npm run test -- --order random
+
 test:
 ifdef TAGS
 	ENV=$(ENV) npm run test -- --tags "$(TAGS)"

@@ -1,4 +1,4 @@
-const parallel = process.env.PARALLEL ? parseInt(process.env.PARALLEL) : 4;
+const parallel = process.env.PARALLEL ? parseInt(process.env.PARALLEL) : 1;
 
 const common = {
   paths: ['features/**/*.feature'],
